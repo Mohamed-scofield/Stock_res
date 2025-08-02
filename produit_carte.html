@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Produits - Vue Cartes</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --primary-gradient: linear-gradient(
+                    135deg,
+                    #667eea 0%,
+                    #764ba2 100%
+                );
+                --secondary-gradient: linear-gradient(
+                    135deg,
+                    #f093fb 0%,
+                    #f5576c 100%
+                );
+                --success-gradient: linear-gradient(
+                    135deg,
+                    #4facfe 0%,
+                    #00f2fe 100%
+                );
+                --warning-gradient: linear-gradient(
+                    135deg,
+                    #43e97b 0%,
+                    #38f9d7 100%
+                );
+                --danger-gradient: linear-gradient(
+                    135deg,
+                    #fa709a 0%,
+                    #fee140 100%
+                );
+                --info-gradient: linear-gradient(
+                    135deg,
+                    #a8edea 0%,
+                    #fed6e3 100%
+                );
+                --dark-bg: #0a0a0f;
+                --dark-card: #1a1a2e;
+                --dark-border: #2d2d42;
+                --glass-bg: rgba(255, 255, 255, 0.12);
+                --glass-border: rgba(255, 255, 255, 0.18);
+                --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+                --shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.37);
+                --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                --border-radius: 16px;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Inter", -apple-system, BlinkMacSystemFont,
+                    sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                transition: var(--transition);
+                overflow-x: hidden;
+                position: relative;
+                font-weight: 400;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(
+                        circle at 20% 80%,
+                        rgba(120, 119, 198, 0.4) 0%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        circle at 80% 20%,
+                        rgba(255, 107, 107, 0.3) 0%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        circle at 40% 40%,
+                        rgba(81, 207, 102, 0.25) 0%,
+                        transparent 50%
+                    );
+                z-index: -1;
+                animation: float 25s ease-in-out infinite;
+            }
+
+            @keyframes float {
+                0%,
+                100% {
+                    transform: translate(0, 0) rotate(0deg) scale(1);
+                }
+                25% {
+                    transform: translate(30px, -30px) rotate(90deg) scale(1.1);
+                }
+                50% {
+                    transform: translate(-20px, 20px) rotate(180deg) scale(0.9);
+                }
+                75% {
+                    transform: translate(40px, 10px) rotate(270deg) scale(1.05);
+                }
+            }
+
+            body.dark-mode {
+                background: linear-gradient(
+                    135deg,
+                    var(--dark-bg) 0%,
+                    #16213e 100%
+                );
+                color: #f0f0f0;
+            }
+
+            body.dark-mode::before {
+                background: radial-gradient(
+                        circle at 20% 80%,
+                        rgba(108, 99, 255, 0.25) 0%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        circle at 80% 20%,
+                        rgba(255, 107, 107, 0.2) 0%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        circle at 40% 40%,
+                        rgba(81, 207, 102, 0.15) 0%,
+                        transparent 50%
+                    );
+            }
+
+            /* HEADER SECTION */
+            .header-section {
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid var(--glass-border);
+                border-radius: 20px;
+                padding: 2rem;
+                margin-bottom: 2rem;
+                transition: var(--transition);
+                box-shadow: var(--shadow-light);
+            }
+
+            .dark-mode .header-section {
+                background: rgba(26, 26, 46, 0.9);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+                font-weight: 800;
+                background: var(--primary-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 0.5rem;
+            }
+
+            .page-subtitle {
+                color: #666;
+                font-size: 1.1rem;
+                font-weight: 500;
+                margin-bottom: 0;
+            }
+
+            .dark-mode .page-subtitle {
+                color: #ccc;
+            }
+
+            .back-btn {
+                background: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+                color: #666;
+                padding: 0.75rem 1.5rem;
+                border-radius: 12px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .back-btn:hover {
+                background: var(--primary-gradient);
+                color: white;
+                transform: translateY(-2px) scale(1.05);
+                border-color: transparent;
+            }
+
+            .dark-mode .back-btn {
+                color: #ccc;
+            }
+
+            /* SEARCH AND FILTER SECTION */
+            .controls-section {
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid var(--glass-border);
+                border-radius: 20px;
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                transition: var(--transition);
+                box-shadow: var(--shadow-light);
+            }
+
+            .dark-mode .controls-section {
+                background: rgba(26, 26, 46, 0.9);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            .search-box {
+                position: relative;
+                flex: 1;
+                max-width: 400px;
+            }
+
+            .search-input {
+                width: 100%;
+                padding: 0.875rem 1rem 0.875rem 3rem;
+                border: 2px solid transparent;
+                border-radius: 14px;
+                background: var(--glass-bg);
+                backdrop-filter: blur(10px);
+                transition: var(--transition);
+                font-weight: 500;
+                color: #333;
+            }
+
+            .dark-mode .search-input {
+                color: #f0f0f0;
+            }
+
+            .search-input:focus {
+                outline: none;
+                border-color: #667eea;
+                background: rgba(255, 255, 255, 0.25);
+                transform: scale(1.02);
+            }
+
+            .search-input::placeholder {
+                color: #888;
+                font-weight: 400;
+            }
+
+            .search-icon {
+                position: absolute;
+                left: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #666;
+                font-size: 1.1rem;
+            }
+
+            .filter-btn,
+            .view-btn,
+            .add-btn {
+                padding: 0.875rem 1.5rem;
+                border: 2px solid transparent;
+                border-radius: 12px;
+                background: var(--glass-bg);
+                color: #666;
+                font-weight: 600;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .filter-btn:hover,
+            .view-btn:hover {
+                background: var(--info-gradient);
+                color: white;
+                transform: translateY(-2px);
+                border-color: transparent;
+            }
+
+            .add-btn {
+                background: var(--success-gradient);
+                color: white;
+            }
+
+            .add-btn:hover {
+                transform: translateY(-2px) scale(1.05);
+                box-shadow: 0 8px 25px rgba(75, 172, 254, 0.4);
+            }
+
+            .dark-mode .filter-btn,
+            .dark-mode .view-btn {
+                color: #ccc;
+            }
+
+            /* PRODUCT CARDS */
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .card-produit {
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid var(--glass-border);
+                border-radius: 20px;
+                padding: 1.5rem;
+                transition: var(--transition);
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+                box-shadow: var(--shadow-light);
+            }
+
+            .dark-mode .card-produit {
+                background: rgba(26, 26, 46, 0.9);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            .card-produit::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: var(--primary-gradient);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: var(--transition);
+            }
+
+            .card-produit:hover::before {
+                transform: scaleX(1);
+            }
+
+            .card-produit:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            }
+
+            .dark-mode .card-produit:hover {
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            }
+
+            .menu-action {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                z-index: 10;
+            }
+
+            .menu-btn {
+                width: 36px;
+                height: 36px;
+                border: none;
+                border-radius: 8px;
+                background: var(--glass-bg);
+                color: #666;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+            }
+
+            .menu-btn:hover {
+                background: var(--danger-gradient);
+                color: white;
+                transform: scale(1.1) rotate(90deg);
+            }
+
+            .dropdown-menu {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                border-radius: 12px;
+                box-shadow: var(--shadow-light);
+                padding: 0.5rem;
+            }
+
+            .dark-mode .dropdown-menu {
+                background: rgba(26, 26, 46, 0.95);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            .dropdown-item {
+                border-radius: 8px;
+                padding: 0.75rem 1rem;
+                transition: var(--transition);
+                font-weight: 500;
+            }
+
+            .dropdown-item:hover {
+                background: var(--primary-gradient);
+                color: white;
+            }
+
+            .dropdown-item.text-danger:hover {
+                background: var(--danger-gradient);
+                color: white;
+            }
+
+            .product-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 12px;
+                background: var(--primary-gradient);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+                margin-bottom: 1rem;
+                transition: var(--transition);
+            }
+
+            .card-produit:hover .product-icon {
+                transform: scale(1.1) rotate(5deg);
+            }
+
+            .product-title {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #333;
+                margin-bottom: 0.5rem;
+            }
+
+            .dark-mode .product-title {
+                color: #f0f0f0;
+            }
+
+            .product-category {
+                color: #666;
+                font-size: 0.9rem;
+                font-weight: 500;
+                margin-bottom: 1rem;
+            }
+
+            .dark-mode .product-category {
+                color: #ccc;
+            }
+
+            .product-quantity {
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin-bottom: 0.75rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .quantity-value {
+                background: var(--success-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .quantity-value.low-stock {
+                background: var(--danger-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .product-price {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #333;
+                background: var(--warning-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .dark-mode .product-price {
+                color: #f0f0f0;
+            }
+
+            .badge-stock-faible {
+                background: var(--danger-gradient);
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
+            }
+
+            .badge-disponible {
+                background: var(--success-gradient);
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+
+            /* STATS CARDS */
+            .stats-section {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .stat-card {
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid var(--glass-border);
+                border-radius: 16px;
+                padding: 1.5rem;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow-light);
+            }
+
+            .dark-mode .stat-card {
+                background: rgba(26, 26, 46, 0.9);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .stat-number {
+                font-size: 2rem;
+                font-weight: 800;
+                background: var(--primary-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 0.5rem;
+            }
+
+            .stat-label {
+                color: #666;
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+
+            .dark-mode .stat-label {
+                color: #ccc;
+            }
+
+            /* RESPONSIVE DESIGN */
+            @media (max-width: 1200px) {
+                .products-grid {
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(250px, 1fr)
+                    );
+                }
+            }
+
+            @media (max-width: 992px) {
+                .page-title {
+                    font-size: 2rem;
+                }
+
+                .products-grid {
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(280px, 1fr)
+                    );
+                    gap: 1.25rem;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .header-section,
+                .controls-section {
+                    padding: 1.5rem;
+                }
+
+                .page-title {
+                    font-size: 1.75rem;
+                }
+
+                .controls-section .row {
+                    gap: 1rem;
+                }
+
+                .search-box {
+                    max-width: 100%;
+                }
+
+                .products-grid {
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(260px, 1fr)
+                    );
+                    gap: 1rem;
+                }
+
+                .stats-section {
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                }
+            }
+
+            @media (max-width: 576px) {
+                .container {
+                    padding: 1rem;
+                }
+
+                .header-section,
+                .controls-section {
+                    padding: 1.25rem;
+                }
+
+                .page-title {
+                    font-size: 1.5rem;
+                }
+
+                .products-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .card-produit {
+                    padding: 1.25rem;
+                }
+
+                .controls-section .row {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+
+                .filter-btn,
+                .view-btn,
+                .add-btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+
+            /* ANIMATIONS */
+            .fade-in {
+                animation: fadeIn 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px) scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            .slide-in {
+                animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(-30px) scale(0.95);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0) scale(1);
+                    opacity: 1;
+                }
+            }
+
+            /* DARK MODE TOGGLE */
+            .dark-mode-toggle {
+                position: fixed;
+                top: 2rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                border: none;
+                border-radius: 50%;
+                background: var(--glass-bg);
+                color: #666;
+                backdrop-filter: blur(10px);
+                cursor: pointer;
+                transition: var(--transition);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .dark-mode-toggle:hover {
+                background: var(--primary-gradient);
+                color: white;
+                transform: scale(1.1) rotate(180deg);
+            }
+        </style>
+    </head>
+    <body class="fade-in">
+        <!-- Dark Mode Toggle -->
+        <button
+            class="dark-mode-toggle"
+            id="darkModeToggle"
+            title="Basculer le mode sombre"
+        >
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+
+        <div class="container py-4">
+            <!-- HEADER SECTION -->
+            <div class="header-section slide-in">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="page-title">Produits</h1>
+                        <p class="page-subtitle">
+                            Gestion des articles en vue cartes
+                        </p>
+                    </div>
+                    <a href="dashboard.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour
+                    </a>
+                </div>
+            </div>
+
+            <!-- STATS SECTION -->
+            <div class="stats-section fade-in">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Total Produits</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="availableProducts">0</div>
+                    <div class="stat-label">Disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="lowStockProducts">0</div>
+                    <div class="stat-label">Stock Faible</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalValue">0</div>
+                    <div class="stat-label">Valeur Totale</div>
+                </div>
+            </div>
+
+            <!-- CONTROLS SECTION -->
+            <div class="controls-section slide-in">
+                <div class="row align-items-center g-3">
+                    <div class="col-md-6">
+                        <div class="search-box">
+                            <i class="search-icon fas fa-search"></i>
+                            <input
+                                type="text"
+                                class="search-input"
+                                placeholder="Rechercher un produit..."
+                                id="searchInput"
+                            />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex gap-2 justify-content-md-end">
+                            <button class="filter-btn" id="filterBtn">
+                                <i class="fas fa-filter"></i>
+                                Filtrer
+                            </button>
+                            <button class="view-btn" id="viewBtn">
+                                <i class="fas fa-th-list"></i>
+                                Vue Liste
+                            </button>
+                            <button class="add-btn" id="addBtn">
+                                <i class="fas fa-plus"></i>
+                                Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS GRID -->
+            <div class="products-grid fade-in" id="productsGrid">
+                <!-- Produit 1 -->
+                <div
+                    class="card-produit"
+                    data-category="alimentaire"
+                    data-name="huile 5l"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="product-icon">
+                        <i class="fas fa-bottle-droplet"></i>
+                    </div>
+
+                    <h5 class="product-title">Huile 5L</h5>
+                    <p class="product-category">Catégorie : Alimentaire</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">28</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">5 500 FCFA</p>
+                </div>
+
+                <!-- Produit 2 -->
+                <div
+                    class="card-produit"
+                    data-category="hygiene"
+                    data-name="savon 250g"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--danger-gradient)"
+                    >
+                        <i class="fas fa-pump-soap"></i>
+                    </div>
+
+                    <h5 class="product-title">Savon 250g</h5>
+                    <p class="product-category">Catégorie : Hygiène</p>
+                    <p class="product-quantity">
+                        Quantité :
+                        <span class="quantity-value low-stock">4</span>
+                        <span class="badge-stock-faible">Stock faible</span>
+                    </p>
+                    <p class="product-price">350 FCFA</p>
+                </div>
+
+                <!-- Produit 3 -->
+                <div
+                    class="card-produit"
+                    data-category="alimentaire"
+                    data-name="riz basmati"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--warning-gradient)"
+                    >
+                        <i class="fas fa-seedling"></i>
+                    </div>
+
+                    <h5 class="product-title">Riz Basmati 50kg</h5>
+                    <p class="product-category">Catégorie : Alimentaire</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">15</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">35 000 FCFA</p>
+                </div>
+
+                <!-- Produit 4 -->
+                <div
+                    class="card-produit"
+                    data-category="boissons"
+                    data-name="jus orange"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--info-gradient)"
+                    >
+                        <i class="fas fa-glass-water"></i>
+                    </div>
+
+                    <h5 class="product-title">Jus d'Orange 1L</h5>
+                    <p class="product-category">Catégorie : Boissons</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">22</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">1 200 FCFA</p>
+                </div>
+
+                <!-- Produit 5 -->
+                <div
+                    class="card-produit"
+                    data-category="hygiene"
+                    data-name="dentifrice"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--success-gradient)"
+                    >
+                        <i class="fas fa-tooth"></i>
+                    </div>
+
+                    <h5 class="product-title">Dentifrice 100ml</h5>
+                    <p class="product-category">Catégorie : Hygiène</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">45</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">750 FCFA</p>
+                </div>
+
+                <!-- Produit 6 -->
+                <div
+                    class="card-produit"
+                    data-category="alimentaire"
+                    data-name="sucre blanc"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--secondary-gradient)"
+                    >
+                        <i class="fas fa-cube"></i>
+                    </div>
+
+                    <h5 class="product-title">Sucre Blanc 1kg</h5>
+                    <p class="product-category">Catégorie : Alimentaire</p>
+                    <p class="product-quantity">
+                        Quantité :
+                        <span class="quantity-value low-stock">3</span>
+                        <span class="badge-stock-faible">Stock faible</span>
+                    </p>
+                    <p class="product-price">900 FCFA</p>
+                </div>
+
+                <!-- Produit 7 -->
+                <div
+                    class="card-produit"
+                    data-category="entretien"
+                    data-name="detergent"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--primary-gradient)"
+                    >
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+
+                    <h5 class="product-title">Détergent 500ml</h5>
+                    <p class="product-category">Catégorie : Entretien</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">18</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">1 500 FCFA</p>
+                </div>
+
+                <!-- Produit 8 -->
+                <div
+                    class="card-produit"
+                    data-category="boissons"
+                    data-name="eau minerale"
+                >
+                    <div class="menu-action dropdown">
+                        <button
+                            class="menu-btn"
+                            data-bs-toggle="dropdown"
+                            title="Actions"
+                        >
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-edit me-2"></i>Modifier</a
+                                >
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    ><i class="fas fa-eye me-2"></i>Voir
+                                    détails</a
+                                >
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#"
+                                    ><i class="fas fa-trash me-2"></i
+                                    >Supprimer</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="product-icon"
+                        style="background: var(--info-gradient)"
+                    >
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+
+                    <h5 class="product-title">Eau Minérale 1.5L</h5>
+                    <p class="product-category">Catégorie : Boissons</p>
+                    <p class="product-quantity">
+                        Quantité : <span class="quantity-value">67</span>
+                        <span class="badge-disponible">Disponible</span>
+                    </p>
+                    <p class="product-price">600 FCFA</p>
+                </div>
+            </div>
+
+            <!-- NO RESULTS MESSAGE -->
+            <div class="no-results" id="noResults" style="display: none">
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i
+                            class="fas fa-search"
+                            style="font-size: 4rem; color: #ccc"
+                        ></i>
+                    </div>
+                    <h4 class="text-muted">Aucun produit trouvé</h4>
+                    <p class="text-muted">
+                        Essayez de modifier vos critères de recherche
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Variables globales
+            let isDarkMode = false;
+            let allProducts = [];
+
+            // Initialisation
+            document.addEventListener("DOMContentLoaded", function () {
+                initializeEventListeners();
+                updateStats();
+                initializeProducts();
+
+                // Charger les préférences
+                const savedMode = getCookie("darkMode");
+                if (savedMode === "true") {
+                    toggleDarkMode();
+                }
+            });
+
+            // Initialisation des événements
+            function initializeEventListeners() {
+                const darkModeToggle =
+                    document.getElementById("darkModeToggle");
+                const searchInput = document.getElementById("searchInput");
+                const filterBtn = document.getElementById("filterBtn");
+                const viewBtn = document.getElementById("viewBtn");
+                const addBtn = document.getElementById("addBtn");
+
+                if (darkModeToggle) {
+                    darkModeToggle.addEventListener("click", toggleDarkMode);
+                }
+
+                if (searchInput) {
+                    searchInput.addEventListener("input", handleSearch);
+                }
+
+                if (filterBtn) {
+                    filterBtn.addEventListener("click", handleFilter);
+                }
+
+                if (viewBtn) {
+                    viewBtn.addEventListener("click", handleViewChange);
+                }
+
+                if (addBtn) {
+                    addBtn.addEventListener("click", handleAddProduct);
+                }
+
+                // Animation des cartes au scroll
+                observeCards();
+            }
+
+            // Toggle mode sombre
+            function toggleDarkMode() {
+                isDarkMode = !isDarkMode;
+                const body = document.body;
+                const darkModeIcon = document.getElementById("darkModeIcon");
+
+                if (body) {
+                    body.classList.toggle("dark-mode");
+                }
+
+                if (darkModeIcon) {
+                    darkModeIcon.classList.toggle("fa-moon");
+                    darkModeIcon.classList.toggle("fa-sun");
+                }
+
+                setCookie("darkMode", isDarkMode, 30);
+            }
+
+            // Initialiser les produits
+            function initializeProducts() {
+                allProducts = Array.from(
+                    document.querySelectorAll(".card-produit")
+                ).map((card) => {
+                    return {
+                        element: card,
+                        name: card.dataset.name || "",
+                        category: card.dataset.category || "",
+                        visible: true,
+                    };
+                });
+            }
+
+            // Gestion de la recherche
+            function handleSearch(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                allProducts.forEach((product) => {
+                    const matchesSearch =
+                        product.name.includes(searchTerm) ||
+                        product.category.includes(searchTerm);
+
+                    if (matchesSearch) {
+                        product.element.style.display = "block";
+                        product.element.classList.add("fade-in");
+                        product.visible = true;
+                        visibleCount++;
+                    } else {
+                        product.element.style.display = "none";
+                        product.visible = false;
+                    }
+                });
+
+                // Afficher/masquer le message "aucun résultat"
+                const noResults = document.getElementById("noResults");
+                if (noResults) {
+                    noResults.style.display =
+                        visibleCount === 0 ? "block" : "none";
+                }
+            }
+
+            // Gestion du filtre
+            function handleFilter() {
+                // Créer un modal de filtre simple
+                const categories = [
+                    ...new Set(allProducts.map((p) => p.category)),
+                ];
+                const filterModal = createFilterModal(categories);
+                document.body.appendChild(filterModal);
+
+                const modal = new bootstrap.Modal(filterModal);
+                modal.show();
+
+                // Nettoyer après fermeture
+                filterModal.addEventListener("hidden.bs.modal", () => {
+                    document.body.removeChild(filterModal);
+                });
+            }
+
+            // Créer le modal de filtre
+            function createFilterModal(categories) {
+                const modal = document.createElement("div");
+                modal.className = "modal fade";
+                modal.innerHTML = `
+        <div class="modal-dialog">
+          <div class="modal-content" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px;">
+            <div class="modal-header border-0">
+              <h5 class="modal-title fw-bold">Filtrer les produits</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Catégorie</label>
+                <select class="form-select" id="categoryFilter" style="border-radius: 12px; border: 2px solid var(--glass-border);">
+                  <option value="">Toutes les catégories</option>
+                  ${categories
+                      .map(
+                          (cat) =>
+                              `<option value="${cat}">${
+                                  cat.charAt(0).toUpperCase() + cat.slice(1)
+                              }</option>`
+                      )
+                      .join("")}
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Stock</label>
+                <select class="form-select" id="stockFilter" style="border-radius: 12px; border: 2px solid var(--glass-border);">
+                  <option value="">Tous</option>
+                  <option value="available">Disponible</option>
+                  <option value="low">Stock faible</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 12px;">Annuler</button>
+              <button type="button" class="btn btn-primary" onclick="applyFilters()" style="border-radius: 12px; background: var(--primary-gradient); border: none;">Appliquer</button>
+            </div>
+          </div>
+        </div>
+      `;
+                return modal;
+            }
+
+            // Appliquer les filtres
+            function applyFilters() {
+                const categoryFilter =
+                    document.getElementById("categoryFilter").value;
+                const stockFilter =
+                    document.getElementById("stockFilter").value;
+                let visibleCount = 0;
+
+                allProducts.forEach((product) => {
+                    let matchesCategory =
+                        !categoryFilter || product.category === categoryFilter;
+                    let matchesStock = true;
+
+                    if (stockFilter) {
+                        const stockBadge = product.element.querySelector(
+                            ".badge-stock-faible, .badge-disponible"
+                        );
+                        if (stockFilter === "low") {
+                            matchesStock =
+                                stockBadge &&
+                                stockBadge.classList.contains(
+                                    "badge-stock-faible"
+                                );
+                        } else if (stockFilter === "available") {
+                            matchesStock =
+                                stockBadge &&
+                                stockBadge.classList.contains(
+                                    "badge-disponible"
+                                );
+                        }
+                    }
+
+                    if (matchesCategory && matchesStock) {
+                        product.element.style.display = "block";
+                        product.visible = true;
+                        visibleCount++;
+                    } else {
+                        product.element.style.display = "none";
+                        product.visible = false;
+                    }
+                });
+
+                // Fermer le modal
+                const modal = bootstrap.Modal.getInstance(
+                    document.querySelector(".modal")
+                );
+                modal.hide();
+
+                // Afficher/masquer le message "aucun résultat"
+                const noResults = document.getElementById("noResults");
+                if (noResults) {
+                    noResults.style.display =
+                        visibleCount === 0 ? "block" : "none";
+                }
+            }
+
+            // Changement de vue
+            function handleViewChange() {
+                // Simulation du changement vers la vue liste
+                alert("Redirection vers la vue liste...");
+                // Dans un vrai projet : window.location.href = 'produits-liste.php';
+            }
+
+            // Ajouter un produit
+            function handleAddProduct() {
+                // Simulation de l'ajout d'un produit
+                alert("Ouverture du formulaire d'ajout de produit...");
+                // Dans un vrai projet : window.location.href = 'ajouter-produit.php';
+            }
+
+            // Mettre à jour les statistiques
+            function updateStats() {
+                const totalElement = document.getElementById("totalProducts");
+                const availableElement =
+                    document.getElementById("availableProducts");
+                const lowStockElement =
+                    document.getElementById("lowStockProducts");
+                const totalValueElement = document.getElementById("totalValue");
+
+                // Calculer les statistiques depuis les produits visibles
+                const products = document.querySelectorAll(".card-produit");
+                const total = products.length;
+                const lowStock = document.querySelectorAll(
+                    ".badge-stock-faible"
+                ).length;
+                const available = total - lowStock;
+
+                // Animation des chiffres
+                if (totalElement) animateNumber(totalElement, 0, total, 1000);
+                if (availableElement)
+                    animateNumber(availableElement, 0, available, 1200);
+                if (lowStockElement)
+                    animateNumber(lowStockElement, 0, lowStock, 800);
+                if (totalValueElement)
+                    animateNumber(totalValueElement, 0, 156750, 1500, " FCFA");
+            }
+
+            // Animation des nombres
+            function animateNumber(element, start, end, duration, suffix = "") {
+                const range = end - start;
+                const increment = range / (duration / 16);
+                let current = start;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= end) {
+                        element.textContent = end.toLocaleString() + suffix;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent =
+                            Math.floor(current).toLocaleString() + suffix;
+                    }
+                }, 16);
+            }
+
+            // Observer les cartes pour les animations
+            function observeCards() {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.style.animationDelay =
+                                    Math.random() * 0.3 + "s";
+                                entry.target.classList.add("slide-in");
+                            }
+                        });
+                    },
+                    {
+                        threshold: 0.1,
+                    }
+                );
+
+                document.querySelectorAll(".card-produit").forEach((card) => {
+                    observer.observe(card);
+                });
+            }
+
+            // Gestion des cookies
+            function setCookie(name, value, days) {
+                let expires = "";
+                if (days) {
+                    const date = new Date();
+                    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+                    expires = "; expires=" + date.toUTCString();
+                }
+                document.cookie = name + "=" + value + expires + "; path=/";
+            }
+
+            function getCookie(name) {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(";");
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === " ") c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0)
+                        return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            }
+
+            // Effet de parallaxe léger sur le scroll
+            window.addEventListener("scroll", () => {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector("body::before");
+                if (parallax) {
+                    document.documentElement.style.setProperty(
+                        "--scroll",
+                        scrolled * 0.5 + "px"
+                    );
+                }
+            });
+
+            // Gestion des raccourcis clavier
+            document.addEventListener("keydown", (e) => {
+                // Ctrl + F pour focus sur la recherche
+                if (e.ctrlKey && e.key === "f") {
+                    e.preventDefault();
+                    const searchInput = document.getElementById("searchInput");
+                    if (searchInput) {
+                        searchInput.focus();
+                    }
+                }
+
+                // Escape pour effacer la recherche
+                if (e.key === "Escape") {
+                    const searchInput = document.getElementById("searchInput");
+                    if (searchInput && searchInput.value) {
+                        searchInput.value = "";
+                        searchInput.dispatchEvent(new Event("input"));
+                    }
+                }
+            });
+        </script>
+    </body>
+</html>
